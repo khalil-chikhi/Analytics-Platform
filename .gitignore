@@ -24,3 +24,5 @@ airflow/*.db
 # OS
 .DS_Store
 Thumbs.db
+
+*.json
