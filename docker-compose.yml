@@ -1,0 +1,10 @@
+services:
+  spark:
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    container_name: spark-local
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: tail -f /dev/null
