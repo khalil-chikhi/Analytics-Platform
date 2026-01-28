@@ -2,4 +2,3 @@ requests
 python-dotenv
 kafka-python
 apache-airflow==2.8.1
-pyspark

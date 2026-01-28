@@ -28,3 +28,4 @@ Thumbs.db
 *.json
 
 data_lake/
+secrets/

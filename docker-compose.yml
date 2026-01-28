@@ -2,9 +2,12 @@ services:
   spark:
     build:
       context: .
-      dockerfile: docker/spark/Dockerfile
+      dockerfile: spark/Dockerfile
     container_name: spark-local
-    volumes:
-      - .:/app
     working_dir: /app
     command: tail -f /dev/null
+    volumes:
+      - .:/app
+      - ./secrets/gcp:/opt/gcp
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/opt/gcp/gcp-sa.json
