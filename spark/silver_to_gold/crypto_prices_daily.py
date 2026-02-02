@@ -28,7 +28,11 @@ def assert_gold_schema(df):
     print("Gold schema validated (name, type, order)")
 
 def run():
-    spark = SparkSession.builder.appName("SilverToGoldCrypto").getOrCreate()
+    spark = (
+    SparkSession.builder.appName("SilverToGoldCrypto")
+    .config("spark.sql.sources.partitionOverwriteMode", "dynamic")
+    .getOrCreate()
+    )
 
     silver_path = "./data_lake/silver/crypto_prices/*/*.parquet"
     gold_path = "./data_lake/gold/crypto/prices_daily/"
@@ -67,6 +71,10 @@ def run():
     gold_df.write.mode("overwrite").partitionBy("ingestion_date").parquet(gold_path)
     
     print("Gold table written successfully!")
+    print(spark.read.parquet(gold_path) \
+    .filter(col("ingestion_date") == "2026-01-23") \
+    .count()
+)
 
 if __name__ == "__main__":
     run()
