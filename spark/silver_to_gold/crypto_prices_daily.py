@@ -70,11 +70,11 @@ def run():
     assert_gold_schema(gold_df)
     gold_df.write.mode("overwrite").partitionBy("ingestion_date").parquet(gold_path)
     
-    print("Gold table written successfully!")
-    print(spark.read.parquet(gold_path) \
-    .filter(col("ingestion_date") == "2026-01-23") \
-    .count()
-)
+#     print("Gold table written successfully!")
+#     print(spark.read.parquet(gold_path) \
+#     .filter(col("ingestion_date") == "2026-01-23") \
+#     .count()
+# )
 
 if __name__ == "__main__":
     run()
