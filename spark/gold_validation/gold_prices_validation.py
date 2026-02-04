@@ -1,8 +1,9 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col
-
-GOLD_PATH = "./data_lake/gold/crypto/prices_daily/*/" 
-
+import sys
+from scripts.config import config
+ 
+gold_path = f"{config.DATA_LAKE_ROOT}/gold/crypto/prices_daily/*/"
 def validate_gold(df):
     errors = []
 
@@ -52,12 +53,16 @@ def validate_gold(df):
 
 def run():
     spark = SparkSession.builder.appName("GoldValidationCrypto").getOrCreate()
-    df = spark.read.parquet(GOLD_PATH)
+    df = spark.read.parquet(gold_path)
     print("Schema:")
     df.printSchema()
     print("Sample rows:")
     df.show(5, truncate=False)
-    validate_gold(df)
+    try:
+        validate_gold(df)
+    except ValueError as e:
+        print(f"Gold validation failed: {e}")
+        sys.exit(1)
 
 if __name__ == "__main__":
     run()
