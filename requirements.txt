@@ -1,4 +1,7 @@
 requests
 python-dotenv
 kafka-python
-apache-airflow==2.8.1
+google-cloud-bigquery==3.17.2
+google-auth
+pyarrow
+pandas

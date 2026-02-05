@@ -1,0 +1,1 @@
+0 2 * * * /usr/bin/spark-submit /app/spark/pipeline/pipeline.py >> /var/log/crypto_pipeline.log 2>&1
